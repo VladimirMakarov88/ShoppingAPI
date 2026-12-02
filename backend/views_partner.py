@@ -21,6 +21,7 @@ class PartnerShopView(viewsets.ModelViewSet):
     # Управление магазином поставщика
     serializer_class = ShopSerializer
     permission_classes = [IsShopUser]
+    http_method_names = ['get', 'patch']
 
     def get_queryset(self):
         return Shop.objects.filter(user=self.request.user)
